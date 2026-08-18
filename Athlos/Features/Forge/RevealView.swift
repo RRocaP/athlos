@@ -250,13 +250,19 @@ struct RevealView: View {
     }
 
     private var stage: some View {
-        Group {
+        ZStack {
+            // The vector draws itself in (the strike); once settled, the forged render fades
+            // over it. Line art can animate a draw-in, a bitmap cannot — so both earn a place.
             if let slot = content.slot {
                 ArmourFigureView(ranks: ranks, only: slot, strokeWidth: 2.1, drawProgress: draw)
+                    .opacity(pieceSettled ? 0 : 1)
+                ArmourHeroView(slot: slot, rarity: ranks[slot] ?? .none)
+                    .opacity(pieceSettled ? 1 : 0)
             } else {
                 ArmourFigureView(ranks: ranks, strokeWidth: 1.8, drawProgress: draw)
             }
         }
+        .animation(.easeOut(duration: 0.45), value: pieceSettled)
         // 2 — it does not just appear at rest: it overshoots, then settles onto the mark.
         .scaleEffect(pieceSettled ? 1 : (draw > 0.4 ? 1.06 : 0.98))
         .offset(y: fillIn ? 0 : 6)

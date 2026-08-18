@@ -14,7 +14,20 @@ import SwiftUI
 @main
 struct ChassisApp: App {
 
-    @State private var store = AppStore()
+    @State private var store = ChassisApp.makeStore()
+
+    /// `-uiTestFreshLog`: an in-memory log with training maxes and nothing else, so the UI
+    /// tests drive the real logging loop from a known start without touching the disk log.
+    private static func makeStore() -> AppStore {
+        guard ProcessInfo.processInfo.arguments.contains("-uiTestFreshLog") else { return AppStore() }
+        var log = TrainingLog()
+        log.maxes[.squat] = TrainingMax(weightKg: 140, reps: 3)
+        log.maxes[.front] = TrainingMax(weightKg: 100, reps: 4)
+        log.maxes[.bench] = TrainingMax(weightKg: 95,  reps: 5)
+        log.maxes[.dead]  = TrainingMax(weightKg: 180, reps: 2)
+        log.maxes[.press] = TrainingMax(weightKg: 60,  reps: 6)
+        return AppStore(persistence: InMemoryTrainingLogStore(log))
+    }
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

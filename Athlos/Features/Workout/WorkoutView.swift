@@ -107,9 +107,15 @@ struct WorkoutView: View {
                     }
                 }
             }
-
+        }
+        // The timer lives in the bottom safe-area inset, so it stacks ABOVE the floating tab
+        // bar and pushes list content up instead of covering it. A ZStack overlay sat on the bar.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             if timer.isRunning {
-                RestTimerBar(timer: timer).padding(.bottom, 8)
+                RestTimerBar(timer: timer)
+                    .padding(.horizontal, Space.m)
+                    .padding(.bottom, 4)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.snappy(duration: 0.25), value: timer.isRunning)

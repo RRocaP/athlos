@@ -48,6 +48,17 @@ targets:
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
 
+  AthlosUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AthlosUITests]
+    dependencies:
+      - target: Athlos
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.athlos.uitests
+        TEST_TARGET_NAME: Athlos
+        GENERATE_INFOPLIST_FILE: YES
   AthlosTests:
     type: bundle.unit-test
     platform: iOS
@@ -72,4 +83,4 @@ schemes:
       config: Debug
     test:
       config: Debug
-      targets: [AthlosTests]
+      targets: [AthlosTests, AthlosUITests]
