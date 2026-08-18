@@ -1,0 +1,75 @@
+# Chassis — xcodegen spec.
+#
+# Two settings are load-bearing and must stay in settings.base: without an explicit
+# SDKROOT and SUPPORTED_PLATFORMS, xcodebuild reports "no destinations" for a generated
+# project on this machine.
+#
+# iOS 17+, portrait only, dark only (architecture.md §6 / design.md §3.6 — light is not
+# supported, by explicit decision, not omission).
+
+name: Chassis
+
+options:
+  bundleIdPrefix: com.rrocap
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SDKROOT: iphoneos
+    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    TARGETED_DEVICE_FAMILY: "1"          # iPhone only
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEAD_CODE_STRIPPING: YES
+
+targets:
+  Chassis:
+    type: application
+    platform: iOS
+    sources:
+      - path: Chassis
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.chassis
+        PRODUCT_NAME: Chassis
+        MARKETING_VERSION: "2.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Chassis
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+
+  ChassisTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ChassisTests
+        excludes:
+          - "**/.DS_Store"
+    dependencies:
+      - target: Chassis
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.chassis.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Chassis:
+    build:
+      targets:
+        Chassis: all
+        ChassisTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [ChassisTests]
