@@ -6,7 +6,7 @@
 //  the spec states in prose ("deltas always on the 2.5 grid", "1 rep passes through").
 
 import XCTest
-@testable import Chassis
+@testable import Athlos
 
 final class ProgrammeTests: XCTestCase {
 

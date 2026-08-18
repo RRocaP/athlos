@@ -5,7 +5,7 @@
 //      5 × 100 × 5 sealed → tonnage 2500, mainSets 5, xp 90, men rank 1, set rarity none.
 
 import XCTest
-@testable import Chassis
+@testable import Athlos
 
 final class DeriveTests: XCTestCase {
 

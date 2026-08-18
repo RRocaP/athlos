@@ -4,7 +4,7 @@
 //  no logged set is ever lost.
 
 import XCTest
-@testable import Chassis
+@testable import Athlos
 
 final class StoreTests: XCTestCase {
 

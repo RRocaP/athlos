@@ -52,7 +52,7 @@ struct TodayView: View {
                 }
         .contentMargins(.bottom, 96, for: .scrollContent)   // clear the floating tab bar
             }
-            .navigationTitle("Chassis")
+            .navigationTitle("Athlos")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
             .navigationDestination(isPresented: $goToWorkout) {

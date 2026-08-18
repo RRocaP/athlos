@@ -6,7 +6,7 @@
 //  or the [-7.5, ceiling] range.
 
 import XCTest
-@testable import Chassis
+@testable import Athlos
 
 final class CoachTests: XCTestCase {
 

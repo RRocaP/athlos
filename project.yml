@@ -1,4 +1,4 @@
-# Chassis — xcodegen spec.
+# Athlos — xcodegen spec.
 #
 # Two settings are load-bearing and must stay in settings.base: without an explicit
 # SDKROOT and SUPPORTED_PLATFORMS, xcodebuild reports "no destinations" for a generated
@@ -7,7 +7,7 @@
 # iOS 17+, portrait only, dark only (architecture.md §6 / design.md §3.6 — light is not
 # supported, by explicit decision, not omission).
 
-name: Chassis
+name: Athlos
 
 options:
   bundleIdPrefix: com.rrocap
@@ -27,49 +27,49 @@ settings:
     DEAD_CODE_STRIPPING: YES
 
 targets:
-  Chassis:
+  Athlos:
     type: application
     platform: iOS
     sources:
-      - path: Chassis
+      - path: Athlos
         excludes:
           - "**/.DS_Store"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.chassis
-        PRODUCT_NAME: Chassis
+        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.athlos
+        PRODUCT_NAME: Athlos
         MARKETING_VERSION: "2.0"
         CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Chassis
+        INFOPLIST_KEY_CFBundleDisplayName: Athlos
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
 
-  ChassisTests:
+  AthlosTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: ChassisTests
+      - path: AthlosTests
         excludes:
           - "**/.DS_Store"
     dependencies:
-      - target: Chassis
+      - target: Athlos
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.chassis.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.rrocap.athlos.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  Chassis:
+  Athlos:
     build:
       targets:
-        Chassis: all
-        ChassisTests: [test]
+        Athlos: all
+        AthlosTests: [test]
     run:
       config: Debug
     test:
       config: Debug
-      targets: [ChassisTests]
+      targets: [AthlosTests]

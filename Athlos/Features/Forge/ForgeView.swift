@@ -51,7 +51,7 @@ struct ForgeView: View {
         }
         .contentMargins(.bottom, 96, for: .scrollContent)   // clear the floating tab bar
         .background(CH.bgBase.ignoresSafeArea())
-        .navigationTitle("Forge")
+        .navigationTitle("Armour")
         .navigationBarTitleDisplayMode(.inline)
         // Only while the Forge is the tab on screen. A TabView keeps unselected tabs alive,
         // so an ungated cover here would present itself over Train or Path.

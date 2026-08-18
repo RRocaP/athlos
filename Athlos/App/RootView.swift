@@ -49,7 +49,7 @@ struct RootView: View {
             NavigationStack {
                 ForgeView()
             }
-            .tabItem { Label("Forge", systemImage: "shield.lefthalf.filled") }
+            .tabItem { Label("Armour", systemImage: "shield.lefthalf.filled") }
             .tag(Tab.forge)
 
             NavigationStack {

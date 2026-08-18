@@ -5,7 +5,7 @@
 //  taken back — not by a missed week, not by an app update.
 
 import XCTest
-@testable import Chassis
+@testable import Athlos
 
 final class ArmourTests: XCTestCase {
 

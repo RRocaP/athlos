@@ -53,7 +53,7 @@ public struct FileTrainingLogStore: TrainingLogStore {
                                                 in: .userDomainMask,
                                                 appropriateFor: nil, create: true))
                 ?? URL(fileURLWithPath: NSTemporaryDirectory())
-            base = support.appendingPathComponent("Chassis", isDirectory: true)
+            base = support.appendingPathComponent("Athlos", isDirectory: true)
         }
         try? fileManager.createDirectory(at: base, withIntermediateDirectories: true)
         self.fileURL = base.appendingPathComponent("log.json")
