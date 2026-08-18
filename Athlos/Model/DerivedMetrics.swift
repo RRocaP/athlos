@@ -231,6 +231,11 @@ public struct DerivedMetrics: Sendable {
                         d.weeks[m.week - 1].targetRatioCount += 1
                     }
                     guard !ex.isBackoff, let lift = ex.lift else { continue }
+                    // Deload and taper weeks are deliberately submaximal: Epley on those sets
+                    // is not an estimate of anything, and plotting it drew every lift as a
+                    // collapse at week 4. Same rule as back-offs — they carry tonnage and
+                    // hard-set credit above, but not the strength trend or a record.
+                    guard !m.isEasy, !m.isTaper else { continue }
 
                     let e = (LoadMath.epley1RM(kg: kg, reps: reps) * 10).rounded() / 10
                     let when = at ?? log.sealed[i]

@@ -99,6 +99,7 @@ public struct SessionMeta: Hashable, Sendable {
     public let weekInBlock: Int    // 0 ... 3
     public let letter: SessionLetter
     public let isEasy: Bool        // deload week
+    public let isTaper: Bool       // week 11: volume cut, intensity held
     public let isTest: Bool        // week 12
 
     public var block: Block { Programme.blocks[blockIndex] }
@@ -117,6 +118,7 @@ public struct SessionMeta: Hashable, Sendable {
         self.letter = SessionLetter.allCases[i % sessionsPerWeek]
         self.isTest = test
         self.isEasy = (weekInBlock == Programme.blocks[blockIndex].easyWeekInBlock) && !test
+        self.isTaper = (weekInBlock == Programme.blocks[blockIndex].taperWeekInBlock) && !test
     }
 }
 

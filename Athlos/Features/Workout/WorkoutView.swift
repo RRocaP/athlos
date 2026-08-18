@@ -98,6 +98,7 @@ struct WorkoutView: View {
                 .listStyle(.plain)
                 .listSectionSpacing(.custom(16))
                 .scrollContentBackground(.hidden)
+                .contentMargins(.bottom, 96, for: .scrollContent)   // last exercise clears the floating tab bar
                 .scrollDismissesKeyboard(.immediately)
                 .onChange(of: lastLoggedKey) { _, key in
                     guard let key, let next = nextUnlogged(after: key) else { return }
